@@ -1,0 +1,264 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Weather in Winter (6 Core Functions Only)"/>
+        <attribute name="authors" value="Gemini"/>
+        <attribute name="about" value="100% accurate Flowgorithm conversion with ONLY the 6 original functions and Main"/>
+        <attribute name="saved" value="2026-12-08 06:46:05 PM"/>
+        <attribute name="created" value="2026-12-08 06:22:00 PM"/>
+        <attribute name="edited" value="2026-12-08 06:22:00 PM"/>
+        <attribute name="edited" value="YXN1cztMQVBUT1AtS0FRTERGVVU7MjAyNi0xMi0wODswNjo0NjowNSBQTTs1OzI5NTY="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="n" type="Integer" array="False" size=""/>
+            <assign variable="n" expression="7"/>
+            <declare name="choice" type="Integer" array="False" size=""/>
+            <assign variable="choice" expression="-1"/>
+            <declare name="d" type="String" array="False" size=""/>
+            <declare name="temperature" type="Real" array="True" size="10"/>
+            <declare name="windspeed" type="Real" array="True" size="10"/>
+            <declare name="date" type="String" array="True" size="10"/>
+            <declare name="note" type="String" array="True" size="10"/>
+            <assign variable="temperature[0]" expression="-18.5"/>
+            <assign variable="windspeed[0]" expression="4.2"/>
+            <assign variable="date[0]" expression="&quot;2026-12-01&quot;"/>
+            <assign variable="note[0]" expression="&quot;Huiten salhitai&quot;"/>
+            <assign variable="temperature[1]" expression="-22.0"/>
+            <assign variable="windspeed[1]" expression="7.8"/>
+            <assign variable="date[1]" expression="&quot;2026-12-02&quot;"/>
+            <assign variable="note[1]" expression="&quot;Shuurgatai&quot;"/>
+            <assign variable="temperature[2]" expression="-15.2"/>
+            <assign variable="windspeed[2]" expression="2.5"/>
+            <assign variable="date[2]" expression="&quot;2026-12-03&quot;"/>
+            <assign variable="note[2]" expression="&quot;Narlag zuulun salhitai&quot;"/>
+            <assign variable="temperature[3]" expression="-25.4"/>
+            <assign variable="windspeed[3]" expression="6.1"/>
+            <assign variable="date[3]" expression="&quot;2026-12-04&quot;"/>
+            <assign variable="note[3]" expression="&quot;Mash huiten bas salhitai&quot;"/>
+            <assign variable="temperature[4]" expression="-19.8"/>
+            <assign variable="windspeed[4]" expression="3.9"/>
+            <assign variable="date[4]" expression="&quot;2026-12-05&quot;"/>
+            <assign variable="note[4]" expression="&quot;Huiten, salhi gaigu&quot;"/>
+            <assign variable="temperature[5]" expression="-21.3"/>
+            <assign variable="windspeed[5]" expression="5.4"/>
+            <assign variable="date[5]" expression="&quot;2026-12-06&quot;"/>
+            <assign variable="note[5]" expression="&quot;Huchteidu salhitai&quot;"/>
+            <assign variable="temperature[6]" expression="-17.6"/>
+            <assign variable="windspeed[6]" expression="3.1"/>
+            <assign variable="date[6]" expression="&quot;2026-12-07&quot;"/>
+            <assign variable="note[6]" expression="&quot;Huitevter salhu gaigu&quot;"/>
+            <while expression="choice != 0">
+                <output expression="&quot;1. Most windy day&quot;" newline="True"/>
+                <output expression="&quot;2. Average temperature&quot;" newline="True"/>
+                <output expression="&quot;3. Coldest day&quot;" newline="True"/>
+                <output expression="&quot;4. Search by date&quot;" newline="True"/>
+                <output expression="&quot;5. Show all inputs&quot;" newline="True"/>
+                <output expression="&quot;6. Sort by temperature&quot;" newline="True"/>
+                <output expression="&quot;Enter a number between 1 to 6: &quot;" newline="False"/>
+                <input variable="choice"/>
+                <if expression="choice &lt; 1 || choice &gt; 6">
+                    <then>
+                        <output expression="&quot;Iim songolt baihguii&quot;" newline="True"/>
+                        <assign variable="choice" expression="0"/>
+                    </then>
+                    <else>
+                        <if expression="choice == 1">
+                            <then>
+                                <output expression="&quot;Max_windspeed: &quot; &amp; ToFixed(mostWindyDay(windspeed, n), 1)" newline="True"/>
+                            </then>
+                            <else>
+                                <if expression="choice == 2">
+                                    <then>
+                                        <output expression="&quot;Avg_temp: &quot; &amp; ToFixed(avgTemp(temperature, n), 1)" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <if expression="choice == 3">
+                                            <then>
+                                                <output expression="&quot;coldest_day: &quot; &amp; coldestDay(temperature, n)" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <if expression="choice == 4">
+                                                    <then>
+                                                        <output expression="&quot;Ognoo oruulna uu 2026-12-01 to 2026-12-07: &quot;" newline="False"/>
+                                                        <call expression="searchDate(date, temperature, windspeed, note, n)"/>
+                                                    </then>
+                                                    <else>
+                                                        <if expression="choice == 5">
+                                                            <then>
+                                                                <call expression="returnEveryInput(date, temperature, windspeed, note, n)"/>
+                                                            </then>
+                                                            <else>
+                                                                <if expression="choice == 6">
+                                                                    <then>
+                                                                        <call expression="sortByTemp(date, temperature, windspeed, note, n)"/>
+                                                                    </then>
+                                                                    <else>
+                                                                        <output expression="&quot;Iim songolt algaa&quot;" newline="True"/>
+                                                                    </else>
+                                                                </if>
+                                                            </else>
+                                                        </if>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                        <assign variable="choice" expression="0"/>
+                    </else>
+                </if>
+            </while>
+        </body>
+    </function>
+    <function name="avgTemp" type="Real" variable="avg">
+        <parameters>
+            <parameter name="temperature" type="Real" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="sum" type="Real" array="False" size=""/>
+            <assign variable="sum" expression="0"/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <for variable="i" start="0" end="n - 1" direction="inc" step="1">
+                <assign variable="sum" expression="sum + temperature[i]"/>
+            </for>
+            <declare name="avg" type="Real" array="False" size=""/>
+            <assign variable="avg" expression="sum / n"/>
+        </body>
+    </function>
+    <function name="coldestDay" type="Integer" variable="minIndex">
+        <parameters>
+            <parameter name="temperature" type="Real" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="minIndex" type="Integer" array="False" size=""/>
+            <assign variable="minIndex" expression="0"/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <for variable="i" start="0" end="n - 1" direction="inc" step="1">
+                <if expression="temperature[i] &lt; temperature[minIndex]">
+                    <then>
+                        <assign variable="minIndex" expression="i"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+        </body>
+    </function>
+    <function name="mostWindyDay" type="Real" variable="maxWind">
+        <parameters>
+            <parameter name="windspeed" type="Real" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="maxWind" type="Real" array="False" size=""/>
+            <assign variable="maxWind" expression="windspeed[0]"/>
+            <declare name="val" type="Real" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <for variable="i" start="0" end="n - 1" direction="inc" step="1">
+                <if expression="windspeed[i] &gt; maxWind">
+                    <then>
+                        <assign variable="maxWind" expression="windspeed[i]"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+        </body>
+    </function>
+    <function name="returnEveryInput" type="None" variable="">
+        <parameters>
+            <parameter name="date" type="String" array="True"/>
+            <parameter name="temperature" type="Real" array="True"/>
+            <parameter name="windspeed" type="Real" array="True"/>
+            <parameter name="note" type="String" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <if expression="n &lt;= 0">
+                <then/>
+                <else>
+                    <call expression="returnEveryInput(date, temperature, windspeed, note, n - 1)"/>
+                    <output expression="n &amp; &quot; &quot; &amp; date[n - 1] &amp; &quot; &quot; &amp; ToFixed(temperature[n - 1], 1) &amp; &quot; &quot; &amp; ToFixed(windspeed[n - 1], 1) &amp; &quot; &quot; &amp; note[n - 1]" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="searchDate" type="None" variable="">
+        <parameters>
+            <parameter name="date" type="String" array="True"/>
+            <parameter name="temperature" type="Real" array="True"/>
+            <parameter name="windspeed" type="Real" array="True"/>
+            <parameter name="note" type="String" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="key" type="String" array="False" size=""/>
+            <declare name="found" type="Integer" array="False" size=""/>
+            <assign variable="found" expression="0"/>
+            <output expression="&quot;Ognoo: &quot;" newline="False"/>
+            <input variable="key"/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <for variable="i" start="0" end="n - 1" direction="inc" step="1">
+                <if expression="date[i] == key">
+                    <then>
+                        <output expression="&quot;Temp: &quot; &amp; ToFixed(temperature[i], 1) &amp; &quot;  Wind: &quot; &amp; ToFixed(windspeed[i], 1) &amp; &quot;  Note: &quot; &amp; note[i]" newline="True"/>
+                        <assign variable="found" expression="1"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <if expression="found == 0">
+                <then>
+                    <output expression="&quot;Ene udriin weather burtgegdeegui baina&quot;" newline="True"/>
+                </then>
+                <else/>
+            </if>
+        </body>
+    </function>
+    <function name="sortByTemp" type="None" variable="">
+        <parameters>
+            <parameter name="date" type="String" array="True"/>
+            <parameter name="temperature" type="Real" array="True"/>
+            <parameter name="windspeed" type="Real" array="True"/>
+            <parameter name="note" type="String" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="j" type="Integer" array="False" size=""/>
+            <declare name="tTemp" type="Real" array="False" size=""/>
+            <declare name="tWind" type="Real" array="False" size=""/>
+            <declare name="tDate" type="String" array="False" size=""/>
+            <declare name="tNote" type="String" array="False" size=""/>
+            <for variable="i" start="0" end="n - 1" direction="inc" step="1">
+                <for variable="j" start="0" end="n - 2" direction="inc" step="1">
+                    <if expression="temperature[j] &gt; temperature[j + 1]">
+                        <then>
+                            <assign variable="tTemp" expression="temperature[j]"/>
+                            <assign variable="temperature[j]" expression="temperature[j + 1]"/>
+                            <assign variable="temperature[j + 1]" expression="tTemp"/>
+                            <assign variable="tWind" expression="windspeed[j]"/>
+                            <assign variable="windspeed[j]" expression="windspeed[j + 1]"/>
+                            <assign variable="windspeed[j + 1]" expression="tWind"/>
+                            <assign variable="tDate" expression="date[j]"/>
+                            <assign variable="date[j]" expression="date[j + 1]"/>
+                            <assign variable="date[j + 1]" expression="tDate"/>
+                            <assign variable="tNote" expression="note[j]"/>
+                            <assign variable="note[j]" expression="note[j + 1]"/>
+                            <assign variable="note[j + 1]" expression="tNote"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+            </for>
+            <for variable="i" start="0" end="n - 1" direction="inc" step="1">
+                <output expression="(i + 1) &amp; &quot; &quot; &amp; ToFixed(temperature[i], 1)" newline="True"/>
+            </for>
+            <output expression="&quot;Sorted by bottom to top&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

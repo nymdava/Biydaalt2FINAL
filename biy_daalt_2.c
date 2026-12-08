@@ -138,5 +138,3 @@ for (int i = 0; i < n; i++) {
         printf("%d %.1f\n", i + 1, a[i].temperature);
     } printf("Sorted by bottom to top");
  }   
-
-
